@@ -1,1 +1,61 @@
-(function(){"use strict";var c=document.querySelector("[data-budget-root]");if(!c)return;var n=function(t,e){return(e||c).querySelector(t)},d=function(t,e){return Array.prototype.slice.call((e||c).querySelectorAll(t))},f=n("[data-budget-country]"),b=n("[data-budget-currency]"),C=n("[data-budget-rate]"),p=n("[data-budget-years]"),g=n("[data-budget-country-note]"),F=function(){var t=n("[data-budget-oncecur]:checked");return!t||t.value==="pkr"},u=function(t){return isFinite(t)&&t>0?"PKR "+Math.round(t).toLocaleString("en-PK"):"\u2014"},S=function(t){return isFinite(t)&&t>0?Math.round(t).toLocaleString("en-PK"):"\u2014"},m=function(t){var e=n('[data-budget="'+t+'"]'),r=parseFloat(e&&e.value);return isFinite(r)&&r>0?r:0},o=function(t,e){d('[data-budget-pkr="'+t+'"]').forEach(function(r){r.textContent=e})};function i(){var t=parseFloat(C.value)||0,e=parseInt(p.value,10)||1,r=(b.value||"\u2014").toUpperCase();d("[data-budget-cur]").forEach(function(a){a.textContent=r}),d("[data-budget-years-out]").forEach(function(a){a.textContent=String(e)});var y=0;d(".study-budget__row:not(.study-budget__row--once) [data-budget]").forEach(function(a){var l=parseFloat(a.value)||0;y+=l,o(a.getAttribute("data-budget"),t?u(l*t):"\u2014")}),n('[data-budget-sum="yearly"]').textContent=y?S(y)+" "+r:"\u2014";var v=y*t;o("yearly",u(v));var s=0;d(".study-budget__row--once [data-budget]").forEach(function(a){var l=parseFloat(a.value)||0,x=F()?l:l*t;s+=x,o(a.getAttribute("data-budget"),u(x))}),o("once",u(s));var k=v+s;o("first",k>0?u(k):"PKR \u2014"),o("yearly2",u(v)),o("degree",u(v*e+s)),o("buffer",u((v*e+s)*1.1))}f.addEventListener("change",function(){var t=f.options[f.selectedIndex];if(!t||!t.value){g.hidden=!0;return}var e=t.getAttribute("data-cur")||"";e&&!b.value&&(b.value=e);var r=t.getAttribute("data-years");r&&(p.value=r),g.hidden=!1,g.textContent="For "+t.textContent.trim()+", see the \u201CCosts\u201D and \u201CVisa\u201D sections of the destination guide for the cost items and the funds rule; your consultant gives you the current figures.",i()}),c.addEventListener("input",i),c.addEventListener("change",i);var h=document.querySelector("[data-budget-reset]");h&&h.addEventListener("click",function(){d("input").forEach(function(t){t.type==="radio"?t.checked=t.value==="pkr":t.value=""}),f.value="",p.value="2",g.hidden=!0,i()});var E=document.querySelector("[data-print]");E&&E.addEventListener("click",function(){window.print()}),i()})();
+(() => {
+  const root=document.querySelector('[data-budget-root]');
+  if(!root)return;
+  const get=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s));
+  const country=get('[data-budget-country]'), currency=get('[data-budget-currency]');
+  const rate=get('[data-budget-rate]'),duration=get('[data-budget-years]'),note=get('[data-budget-country-note]');
+  const inputs=all('[data-budget]');
+  const number=el=>Math.max(0,Number(el.value)||0);
+  const format=n=>Math.round(n).toLocaleString('en-PK');
+  const money=n=>Number.isFinite(n)&&n>0?'PKR '+format(n):'—';
+  const write=(key,n)=>all('[data-budget-pkr="'+key+'"]').forEach(e=>e.textContent=money(n));
+  const warning=document.createElement('p');
+  warning.setAttribute('role','status');warning.className='wn-rate';
+  rate.parentNode.parentNode.after(warning);
+  const annualise=new Set(['rent','living']);
+  function calculate(){
+    const fx=number(rate),years=number(duration)||1,cur=currency.value.toUpperCase().trim()||'—';
+    const feesInPKR=get('[data-budget-oncecur]:checked').value==='pkr';
+    all('[data-budget-cur]').forEach(e=>e.textContent=cur);
+    all('[data-budget-years-out]').forEach(e=>e.textContent=String(years));
+    let annual=0,once=0,negative=false;
+    for(const el of inputs){
+      const key=el.dataset.budget, amount=number(el);
+      const upfront=!!el.closest('.study-budget__row--once');
+      const subtotal=amount*(annualise.has(key)?12:1);
+      const converted=subtotal*(upfront&&feesInPKR?1:fx);
+      if(upfront)once+=converted;
+      else annual+=subtotal;
+      if(Number(el.value)<0)negative=true;
+      write(key,converted);
+    }
+    const incomplete=negative || Number(rate.value)<0 || (!fx&&(annual>0||(!feesInPKR&&inputs.some(e=>number(e)>0))));
+    warning.hidden=!incomplete;
+    warning.textContent=!incomplete?'':negative||Number(rate.value)<0?'Use positive amounts for expenses and exchange rates.':'Enter PKR per unit to see the complete totals.';
+    get('[data-budget-sum="yearly"]').textContent=annual?format(annual)+' '+cur:'—';
+    const perYear=annual*fx,total=perYear*years+once;
+    write('yearly',perYear);write('once',once);
+    write('yearly2',incomplete?0:perYear);write('first',incomplete?0:perYear+once);
+    write('degree',incomplete?0:total);write('buffer',incomplete?0:total*1.1);
+  }
+  country.addEventListener('change',()=>{
+    const option=country.selectedOptions[0];
+    note.hidden=!country.value;
+    if(!country.value){calculate();return}
+    if(option.dataset.cur && currency.value.toUpperCase()!==option.dataset.cur){
+      if(currency.value)rate.value='';
+      currency.value=option.dataset.cur;
+    }
+    duration.value=option.dataset.years||'2';
+    note.textContent='See the costs and visa sections in the '+option.textContent+' guide for details on expenses and proof of funds. ';
+    const link=document.createElement('a');link.href='/study-abroad/'+option.value+'/#costs';link.textContent='Check financial evidence';link.className='wn-source';note.append(link);
+    calculate();
+  });
+  ['input','change'].forEach(type=>root.addEventListener(type,calculate));
+  document.querySelector('[data-budget-reset]').addEventListener('click',()=>{
+    all('input').forEach(e=>{if(e.type==='radio')e.checked=e.value==='pkr';else e.value=''});
+    country.value='';duration.value='2';note.hidden=true;calculate();
+  });
+  document.querySelector('[data-print]')?.addEventListener('click',()=>window.print());
+  calculate();
+})();
