@@ -3,4 +3,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/kntmexmo/public_html/
     - /bin/cp -R about academy airside assets contact flights-holidays privacy stories study-abroad terms umrah updates $DEPLOYPATH
-    - /bin/cp .htaccess 404.html app.js destinations.js edition.css enquiries.js enquiry-rules.js favicon.ico globe.js guides.js icons.js index.html navigation.js package-view.css package-view.js packages.js resources.js robots.txt sitemap.xml soundtrack.js study-evidence.css style.css $DEPLOYPATH
+    - /bin/cp .htaccess 404.html app.js crm-chat.js crm.js destinations.js edition.css enquiries.js enquiry-rules.js favicon.ico globe.js guides.js icons.js index.html navigation.js package-view.css package-view.js packages.js resources.js robots.txt sitemap.xml soundtrack.js study-evidence.css style.css $DEPLOYPATH

@@ -1,3 +1,4 @@
+import {reference,buildEnquiry,submitToCRM} from './crm.js'
 import {prepare,compose,numberFor,todayPK} from './enquiry-rules.js'
 
 const dialog=document.createElement('dialog')
@@ -9,6 +10,7 @@ const el=s=>dialog.querySelector(s)
 const title=el('h2'),send=el('.wn-submit'),edit=el('.wn-edit'),close=el('.wn-close'),error=el('.wn-error'),preview=el('pre'),info=el('.wn-copy'),links=el('section')
 let current=null
 const drafts=new WeakMap()
+const started=new WeakMap()
 function busy(value){
  send.disabled=edit.disabled=close.disabled=value
  links.hidden=value
@@ -27,12 +29,15 @@ function review(form,submission){
  const key=JSON.stringify(submission.details)
  let draft=drafts.get(form)
  if(draft?.key!==key){
-  draft={key,id:crypto.randomUUID()}
+  draft={key,id:reference(submission.details.form)}
   drafts.set(form,draft)
  }
- current={form,submission,draft}
+ let campaign={}
+ try{campaign=JSON.parse(sessionStorage.getItem('wottt-utm')||'{}')}catch{}
+ const payload=buildEnquiry(submission.details,draft.id,Date.now()-started.get(form),location.href,document.referrer,campaign)
+ current={form,submission,draft,payload}
  title.textContent='Review your enquiry'
- info.textContent='Send to WOTTT saves this request in our private website inbox for follow-up. No booking or payment is made.'
+ info.textContent='Send to WOTTT passes these details to our team for follow-up. No booking or payment is made.'
  el('.wn-desk').textContent=submission.desk+' desk'
  error.textContent=''
  preview.textContent=text
@@ -49,37 +54,38 @@ function review(form,submission){
 }
 send.onclick=async()=>{
  if(!current||send.disabled)return
- const {form,submission,draft}=current
+ const {form,submission,draft,payload}=current
  busy(true)
  error.textContent=''
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000)
- let result
  try{
-  const response=await fetch('https://wottt-journeys.lavishbrink16.chatgpt.site/websouls/enquiries',{method:'POST',cache:'no-store',credentials:'omit',
-   headers:{'Content-Type':'application/json','X-WOTTT-Action':'enquiry'},signal:controller.signal,
-   body:JSON.stringify({action:'submit',id:draft.id,details:submission.details})})
-  result=await response.json()
-  if(!response.ok||!/^WT-[A-F0-9]{12}$/.test(result.reference)){
-   error.textContent=result.error||'No receipt was returned. Retry or use a contact option below.'
-   if(response.status===409)drafts.delete(form)
-   return
-  }
- }catch{
-  error.textContent='Delivery is unconfirmed. Check your connection and retry here, or use a contact option below.'
+  payload.elapsed_ms=Math.max(0,Date.now()-started.get(form))
+  await submitToCRM(payload,controller.signal)
+ }catch(cause){
+  error.textContent=cause?.message?.startsWith('Please ')||cause?.message?.startsWith('Online enquiries')||cause?.message?.startsWith('We could')?cause.message:'Delivery is unconfirmed. Check your connection and retry here, or use a contact option below.'
   return
  }finally{
   clearTimeout(timeout);busy(false)
   if(error.textContent){send.textContent='Retry';error.scrollIntoView({block:'nearest'})}
  }
  drafts.delete(form)
+ started.set(form,Date.now())
+ const d=submission.details
+ const meta={form:d.form,service:d.service,branch:d.branch||''}
+ try{
+  window.dataLayer=window.dataLayer||[]
+  window.dataLayer.push({event:'lead_submitted',...meta})
+  if(typeof window.gtag==='function')window.gtag('event','lead_submitted',meta)
+  document.dispatchEvent(new CustomEvent('wottt:lead',{detail:{...meta,ref:draft.id}}))
+ }catch{}
  title.textContent='Enquiry received'
- info.textContent='Your request is in WOTTT’s '+result.desk+' inbox. Keep this reference for follow-up. You do not need to send it again.'
- preview.textContent=result.reference
+ info.textContent='WOTTT has received your request. Keep this reference for follow-up. You do not need to send it again.'
+ preview.textContent=draft.id
  error.textContent=''
  links.hidden=true;send.hidden=true;edit.textContent='Done'
  const status=form.querySelector('.wn-result')
  status.className='wn-result wn-saved'
- status.textContent='Enquiry received · '+result.reference
+ status.textContent='Enquiry received · '+draft.id
  form.reset()
  form.dispatchEvent(new Event('change'))
  if(form.id==='umrah-build-form')document.querySelector('[data-ub-root]')?.dispatchEvent(new Event('change'))
@@ -87,6 +93,7 @@ send.onclick=async()=>{
 }
 export function bind(form){
  if(form.dataset.ready)return
+ started.set(form,Date.now())
  const result=document.createElement('p')
  result.className='wn-result';result.setAttribute('role','status')
  const submit=form.querySelector('[type=submit]')

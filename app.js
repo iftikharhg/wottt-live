@@ -40,7 +40,7 @@ panel.addEventListener('close',()=>{stack.length=0;body.replaceChildren()});
 panel.addEventListener('click',e=>{if(e.target===panel){
  const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
 }});
-const tabNames=['Study Abroad','Umrah','Flights','Holidays','Visas'],services=['Study abroad','Umrah','Flights','Holidays','Visas & insurance','Training Academy'];
+const tabNames=['Study Abroad','Umrah','Flights','Holidays','Visas'],services=['Study abroad','Umrah','Flights','Holidays','Visit visa','Training Academy','Travel insurance'];
 const levels=["Bachelor's","Master's",'PhD','MBBS'],months=['Jan','Feb','Mar','Apr','Aug','Sep','Oct'];
 const monthNames=['January','February','March','April','August','September','October'];
 const tiers=[],regions=[...new Set(countries.map(c=>c.region))];
@@ -93,7 +93,7 @@ finder.onsubmit=e=>{
  if(active===3&&v.destination==='Other')return contact('Holidays',[v.date?'Departure '+v.date:'',v.party].filter(Boolean).join(' · '));
  if(active===3)return holidayPage(v);
  const note=[v.origin?'From '+v.origin:'',v.destination?'To '+v.destination:'',v.category,v.date?'Departure '+v.date:''].filter(Boolean).join(' · ');
- contact(services[active],note)
+ contact(active===4&&v.category==='Travel insurance'?'Travel insurance':active===4&&v.category==='Study visa'?'Study abroad':services[active],note)
 };
 function directory(s={}){
  pane('Study destinations','<form id="filters"><div class="filters">'+studyInputs(s)+select('region','Region',regions,'All regions')+select('state','WOTTT services',Object.entries(statuses),'All statuses')+input('word','Course or university','e.g. Engineering','search')+'</div></form><div class="wrapline"><span id="count" aria-live="polite"></span><button class="text-btn" id="reset">Clear filters</button></div><div class="mini-grid" id="results"></div><div class="actions">'+btn('globe','Explore in 3D','primary','Earth')+btn('compare','Compare countries','secondary','Scale')+'</div><p class="small">Consultations are considered case by case. Destinations under review are included for research only. Check each university’s courses and dates before applying.</p>','wide');
@@ -106,7 +106,8 @@ function directory(s={}){
  $('#panel #filters').oninput=update;$('#panel #filters').onsubmit=e=>e.preventDefault();$('#panel #reset').onclick=()=>{$$('#panel #filters select,#filters input').forEach(el=>el.value='');update()};update();
 }
 function contact(service=services[0],note=''){
- pane('Free consultation','<p>Choose a team and a branch. Review your details before sending your enquiry.</p><form id="contactForm" method="post"><input type="hidden" name="form" value="quick"><input type="hidden" name="page" value="/"><div class="rows">'+
+ if(service==='Visas & insurance')service='Visit visa';
+ pane('Free consultation','<p>Choose a team and a branch. Review your details before sending your enquiry.</p><form id="contactForm" method="post"><input type="hidden" name="form" value="quick"><div hidden><label>Leave empty<input name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="page" value="/"><div class="rows">'+
  input('name','Your name','Full name','text','','required autocomplete="name" pattern=".*\\S.*" maxlength="65"')+
  input('whatsapp','WhatsApp number','+92 3xx xxxxxxx','tel','','required autocomplete="tel" maxlength="36"')+
  '<div class="cols">'+select('service','Service',services,'','',service)+select('branch','Preferred branch',branches.map(b=>b[0]),'Any branch')+'</div>'+
@@ -116,10 +117,10 @@ function contact(service=services[0],note=''){
  '<button disabled type="submit" class="btn primary">Review enquiry</button><div class="small">Prefer a call? <a class="text-btn" href="tel:+923168887208">+92 316 8887208</a></div></div></form>');
  const form=$('#contactForm');
  function hint(){
- form.elements.message.placeholder=['Degree, subject, grades, preferred country and intake','Dates, adults and children, number of nights, rooms and transport','Origin, destination, dates, return or one-way, passengers and baggage','Countries, travel dates, party size and budget','Country, dates and the type of help you need','When you’d like to start and any travel industry experience'][services.indexOf(form.elements.service.value)]
+ form.elements.message.placeholder=['Degree, subject, grades, preferred country and intake','Dates, adults and children, number of nights, rooms and transport','Origin, destination, dates, return or one-way, passengers and baggage','Countries, travel dates, party size and budget','Country, dates and the type of help you need','When you’d like to start and any travel industry experience','Destination, travel dates and insurance requirements'][services.indexOf(form.elements.service.value)]
  }
  hint();form.elements.service.onchange=hint;
- import('/enquiries.js?v=20261220').then(m=>m.bind(form)).catch(()=>{
+ import('/enquiries.js?v=crm20261220').then(m=>m.bind(form)).catch(()=>{
   $('button[type=submit]',form).textContent='Form unavailable. Please call us.'
  })
 }

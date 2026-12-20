@@ -59,7 +59,7 @@
     });
   });
   if(get('form[data-lead-form]')){
-    import('/enquiries.js?v=20261220').catch(()=>{
+    import('/enquiries.js?v=crm20261220').catch(()=>{
       all('.wn-enquiry').forEach(p=>p.innerHTML='Online submission is unavailable. <a href="tel:+923168887208">Call WOTTT</a> or <a href="https://wa.me/923168887208">contact us on WhatsApp</a>.')
     })
   }
