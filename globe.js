@@ -83,20 +83,20 @@ function globePage(initial='italy'){
      if(p.z<.04||p.x<0||p.y<0||p.x>sz||p.y>sz)return;
      ctx.font='bold 28px Manrope,Arial';ctx.textAlign='center';ctx.textBaseline='middle';
      const w=ctx.measureText(title).width+38,x=clamp(p.x,w/2+5,sz-w/2-5),y=clamp(p.y+offset,30,sz-30);
-     ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(x-w/2,y-24,w,48,24);ctx.fill();ctx.fillStyle='#082753';ctx.fillText(title,x,y+1)
+     ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(x-w/2,y-24,w,48,24);ctx.fill();ctx.fillStyle='#012647';ctx.fillText(title,x,y+1)
    }
    pins=[];
    for(const city of cities){
      const p=project(city.v);if(p.z<.06)continue;
      pins.push({...p,c:city.c});
-     if(city.c!==current)dot(p.x,p.y,8,city.c.status==='planned'?'#6883a8':'#1364eb');
+     if(city.c!==current)dot(p.x,p.y,8,city.c.status==='planned'?'#6883a8':'#0291EA');
    }
    const a=project(atHome),b=project(v);
    if(a.z>.02){dot(a.x,a.y,11,'#00a77c');label(a,'Lahore',48)}
-   if(b.z>.02){dot(b.x,b.y,14,'#f0253d');label(b,current.name,-53)}
+   if(b.z>.02){dot(b.x,b.y,14,'#E8050C');label(b,current.name,-53)}
    const pos=reduce?.51:(t%6300)/6300,p=route(pos),n=route(pos+.002);
    if(visible(p)&&pos>.035&&pos<.965){
-     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(n.y-p.y,n.x-p.x));ctx.shadowColor='#001238';ctx.shadowBlur=5;ctx.fillStyle='#fff';
+     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(n.y-p.y,n.x-p.x));ctx.shadowColor='#011a31';ctx.shadowBlur=5;ctx.fillStyle='#fff';
      ctx.fill(new Path2D('M23 0Q19 -5 7 -4L-4 -22H-9L-4 -4L-15 -3L-20 -10H-23L-21 0L-23 10H-20L-15 3L-4 4L-9 22H-4L7 4Q19 5 23 0Z'));ctx.restore();
    }
  }

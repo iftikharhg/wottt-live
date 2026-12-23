@@ -1,21 +1,21 @@
 .wt-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:start}
 .wt-offer,.wt-offer *{box-sizing:border-box}
-.wt-offer{background:white;color:#112c47;border-radius:18px;border:1px solid #d9e3ed;overflow:hidden;max-width:510px;box-shadow:0 5px 18px #04254908;line-height:1.5;overflow-wrap:anywhere;text-align:left;min-width:0;font-family:Manrope,system-ui,sans-serif}
+.wt-offer{background:white;color:#012647;border-radius:18px;border:1px solid #d9e3ed;overflow:hidden;max-width:510px;box-shadow:0 5px 18px #01264708;line-height:1.5;overflow-wrap:anywhere;text-align:left;min-width:0;font-family:Manrope,system-ui,sans-serif}
 .wt-cover{position:relative;aspect-ratio:2.14;background:#dbeaf6}
 .wt-cover>img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .wt-state{font-size:13px;font-weight:750;line-height:1.5;background:#ebfff6;color:#086540;border-radius:20px;display:inline-flex;padding:4px 11px;white-space:nowrap}
-.wt-cover .wt-state{position:absolute;left:16px;top:16px;box-shadow:0 1px 9px #172b4a18}
-.wt-state-3{background:#f2f7ff;color:#16477c}.wt-state-1{background:#fff6d9;color:#865009}.wt-state-2{color:#9b2634;background:#ffebef}
-.wt-body{padding:20px 22px 22px}.wt-over{font-size:14px;font-weight:700;color:#145bc4}
+.wt-cover .wt-state{position:absolute;left:16px;top:16px;box-shadow:0 1px 9px #01264718}
+.wt-state-3{background:#f2f7ff;color:#012647}.wt-state-1{background:#fff6d9;color:#865009}.wt-state-2{color:#b80409;background:#ffebef}
+.wt-body{padding:20px 22px 22px}.wt-over{font-size:14px;font-weight:700;color:#0269ab}
 .wt-body h3{font:800 23px/1.24 Manrope,system-ui,sans-serif;letter-spacing:-.035em;margin:6px 0 4px}
 .wt-place,.wt-line{font-size:14px;color:#384d68;font-weight:650}.wt-line{border-top:1px solid #e7edf4;padding-top:14px;margin-top:14px}
 .wt-body p{font-size:16px;line-height:1.55;margin:9px 0 14px;color:#465b71;white-space:pre-line}
 .wt-body .wt-rate{font-size:21px;font-weight:800;letter-spacing:-.04em;margin-top:4px}.wt-rate small{font-size:14px;font-weight:600;color:#465b71;letter-spacing:0}
-.wt-body details{margin:8px 0 13px}.wt-body details summary{color:#0b55bf;font-weight:700;font-size:15px;cursor:pointer;padding:4px 0;display:list-item}
+.wt-body details{margin:8px 0 13px}.wt-body details summary{color:#0269ab;font-weight:700;font-size:15px;cursor:pointer;padding:4px 0;display:list-item}
 .wt-body dl{display:block;margin:10px 0 14px;font-size:15px}.wt-body dt{margin-top:10px;font-size:14px;font-weight:800}.wt-body dd{margin:2px 0;white-space:pre-line;color:#465b71}
-.wt-body .wt-cta{display:flex;justify-content:center;align-items:center;background:#065bd8;color:white;text-decoration:none;font-weight:750;min-height:46px;padding:10px;text-align:center;font-size:15px;border:0;border-radius:10px;width:100%;opacity:1}
-.wt-body a.wt-cta:hover{background:#0748aa}.wt-body .wt-off{background:#eef1f5;color:#6a778c}.wt-body .wt-flyer{color:#0b55bf;font-weight:700;text-decoration:underline}
+.wt-body .wt-cta{display:flex;justify-content:center;align-items:center;background:#012647;color:white;text-decoration:none;font-weight:750;min-height:46px;padding:10px;text-align:center;font-size:15px;border:0;border-radius:10px;width:100%;opacity:1}
+.wt-body a.wt-cta:hover{background:#0269ab}.wt-body .wt-off{background:#eef1f5;color:#6a778c}.wt-body .wt-flyer{color:#0269ab;font-weight:700;text-decoration:underline}
 .wt-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.wt-gallery img{display:block;border-radius:8px;aspect-ratio:1.1;width:100%;object-fit:cover}
-.wt-cards+.wt-request{margin-top:20px}.wt-cards .wt-offer:target{outline:3px solid #2368d7;outline-offset:2px}.wt-cards .wt-offer{scroll-margin-top:120px}
+.wt-cards+.wt-request{margin-top:20px}.wt-cards .wt-offer:target{outline:3px solid #0270b8;outline-offset:2px}.wt-cards .wt-offer{scroll-margin-top:120px}
 
 .wt-cards{align-items:stretch}.wt-cards .wt-offer,.wt-cards .wt-body{display:flex;flex-direction:column}.wt-cards .wt-body{flex:1}.wt-cards .wt-line{margin-top:auto}.wt-cards .wt-cover{flex-shrink:0}.wt-cards .wt-body p{padding-bottom:3px}

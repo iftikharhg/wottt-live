@@ -11,21 +11,21 @@
 .wg-panel a{color:white}
 .wg-related a,.wg-reference a,.wg-note a{color:var(--blue)}
 .wg-related a:first-child{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-.wg-related a:hover,.wg-note a:hover,.wg-reference a:hover{color:var(--red)}
-.wg-panel a:hover{color:#ffe6a6}
+.wg-related a:hover,.wg-note a:hover,.wg-reference a:hover{color:var(--accent)}
+.wg-panel a:hover{color:#0291ea}
 .wg-steps{display:grid;gap:18px;list-style:none;counter-reset:wg-step;padding:0;margin:0}
 .wg-steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:16px;color:var(--body);line-height:1.65}
-.wg-steps li:before{counter-increment:wg-step;content:counter(wg-step);align-self:start;display:grid;place-items:center;height:32px;border-radius:50%;background:#e2edff;color:#17396b;font-size:14px;font-weight:750}
+.wg-steps li:before{counter-increment:wg-step;content:counter(wg-step);align-self:start;display:grid;place-items:center;height:32px;border-radius:50%;background:#e2edff;color:#012647;font-size:14px;font-weight:750}
 .wg-funds,.wg-reference{background:#eff5ff;color:var(--ink);font-size:16px;line-height:1.65}
 .wg-funds h3{font-size:18px;margin-bottom:4px}
 .wg-reference{padding:18px 22px;border-radius:12px}
-.wg-note{padding:14px 18px;border-left:3px solid var(--red);background:var(--paper)}
+.wg-note{padding:14px 18px;border-left:3px solid var(--accent);background:var(--paper)}
 .wg-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;list-style:none;padding:0;margin:0}
 .wg-sources a{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:8px;align-content:space-between;height:100%;padding:18px;border-radius:12px;border:1px solid var(--line-strong);background:white;color:var(--ink);overflow-wrap:anywhere}
 .wg-sources a:hover,.wg-sources a:focus-visible{background:#f5f9ff;border-color:var(--blue)}
 .wg-sources strong{font-size:15px;line-height:1.4}
 .wg-sources small{font-size:13px;color:var(--muted);grid-column:1/-1}
-.wg-sources span{grid-row:1;grid-column:2;color:var(--red);font-size:18px}
+.wg-sources span{grid-row:1;grid-column:2;color:var(--accent);font-size:18px}
 .wg-note a{font-size:inherit}
 .wg-reference:target,[id$="-h"]:target{scroll-margin-top:96px}
 @media(max-width:640px){.wg-related{flex-direction:column;gap:6px}.wg-steps li{font-size:15px}.wg-panel a{padding-block:3px}.wg-panel div{flex-direction:column}.wg-sources a{padding:14px}}
