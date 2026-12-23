@@ -60,9 +60,26 @@ file list. The leftovers of the previous site were cleaned up this way on 20 Dec
 
 The full field-by-field description is in `docs/crm-integration.md` in the source repository.
 
+## Logo and brand colours (December 2026)
+
+| Colour | Code | Used for |
+| --- | --- | --- |
+| Navy | `#012647` | Headings, large areas, buttons |
+| Red | `#E8050C` | One thing to notice: the "Free consultation" button |
+| Sky blue | `#0291EA` | Small touches |
+| Deeper sky blue | `#0269AB`, `#0270B8` | Links; buttons on navy areas |
+| White | `#FFFFFF` | Background |
+
+- The main colours are named at the top of `edition.css`; some shades are written directly in the other `.css` files.
+- The logo is `assets/wottt-logo.webp` (square, white background). The wolf badge is used for `favicon.ico` and the
+  icons in `assets/img/brand/`. `assets/wottt-official.webp` holds the same new logo for any older outside link.
+- After changing a `.css` file or an icon, change `brand20261223` in the pages to a new word, so that browsers
+  fetch the new version instead of a saved copy.
+
 ## Rolling back
 
 Commit `9927362` is the last version of the previous site; `861f713` is the first redesign release.
+Commit `357b2f4` is the last version before the new logo and brand colours (`01a8d01`).
 To undo a bad change, make a new commit that reverses it (`git revert <commit>`), push, and deploy as above.
 Never rewrite history. Because deploys don't delete, files added by the reverted change stay on the server
 until removed by hand.
