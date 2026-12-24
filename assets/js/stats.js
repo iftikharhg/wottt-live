@@ -41,8 +41,6 @@
     const at = e.target instanceof Element ? e.target : null;
     if (!at) return;
     if (at.closest('#wottt-webchat')) return count('contact_click', { method: 'chat' });
-    const station = at.closest('#flight-deck .station');
-    if (station) return count('service_opened_3d', { service: station.textContent.trim().slice(0, 40) });
     const a = at.closest('a[href]');
     if (!a) return;
     const method = /^tel:/i.test(a.href) ? 'phone' : /^mailto:/i.test(a.href) ? 'email' : /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(a.href) ? 'whatsapp' : '';
@@ -54,24 +52,13 @@
 
   if (isOn()) start();
 
-  // 3D intro: the page's own script queues intro_shown and intro_skipped, possibly before this file arrives.
+  // The homepage counts each part of the crowd's walk a visitor reaches (scene_study, scene_consult and so on), possibly before this file arrives.
   const queued = window.wotttStats || [];
   window.wotttStats = { push: (name) => count(name) };
   queued.forEach((name) => count(name));
 
   const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn());
-  ready(() => {
-    const site = document.getElementById('website');
-    const above = site && document.getElementById('flight-deck') && site.getBoundingClientRect().top > innerHeight / 2;
-    if (!above) { setTimeout(notice, 1200); return privacyButton(); }
-    const seen = new IntersectionObserver((list) => {
-      if (!list.some((x) => x.isIntersecting)) return;
-      seen.disconnect();
-      count('website_reached', { seconds: Math.round(performance.now() / 1000) });
-      setTimeout(notice, 1200);
-    }, { rootMargin: '0px 0px -50% 0px' });
-    seen.observe(site);
-  });
+  ready(() => { setTimeout(notice, 1200); privacyButton(); });
 
   function choose(v) { save(v); if (v === 'on') start(); else stop(); }
 
