@@ -67,6 +67,9 @@ service menu. The opening is a small script in `index.html` (`data-wottt-iris`) 
 
 - It plays once per browser tab. **Skip Intro**, Escape and Enter end it. Visitors who ask for reduced motion, use Back or
   open a link to a section (`#...`) do not get the opening.
+- Visitors from an advert or campaign link (`utm_...`, `gclid`, `gbraid`, `wbraid`, `fbclid`, `ttclid` in the address) go
+  straight to the website, and the intro stays off for the rest of that browser tab.
+- The chat button hides while a service panel is open in the 3D menu, so it cannot cover the WhatsApp button on phones.
 - `/?intro=wolf` always plays it, for checking. `/?motion=off` turns all 3D off.
 - The files in `airside/` are built. To change the 3D scenes, edit the original 3D project and build it again; the
   colours, heading font and logo in these built files were adjusted afterwards to match the brand.
