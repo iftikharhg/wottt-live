@@ -81,6 +81,17 @@ bots with a short "403 Forbidden". Keep the two lists the same. Do not add `face
 previews), `meta-externalads` (ad checks), Googlebot, Bingbot or OAI-SearchBot (ChatGPT search). A bot that hides its
 name is not caught by this; that needs a limit on requests per visitor at the hosting company or a service in front.
 
+## Visitor statistics
+
+`assets/js/stats.js` connects Google Analytics 4. It does nothing until `ID` at the top holds the Measurement ID (`G-...`).
+
+- Counted: page views, `intro_shown`, `intro_skipped`, `website_reached`, `service_opened_3d`, `contact_click` (WhatsApp,
+  phone, email, chat) and `lead_submitted` (sent by `enquiries.js` after the CRM accepts an enquiry).
+- The WhatsApp and email drafts of an enquiry carry the client's details in the link, so the script hides those clicks from
+  Google. Keep "Outbound clicks" and "Form interactions" off in the Google Analytics stream settings as well.
+- Devices on a European time zone are asked first. Elsewhere it is on, with a notice and a "Turn off" button; the same
+  switch is on the Privacy page (`data-stats-choice`). Change the Privacy page if any of this changes.
+
 ## Google reviews
 
 "Read Google reviews" on the homepage and the Stories page opens the WOTTT listing that holds the reviews, by its Google
