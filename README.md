@@ -81,6 +81,12 @@ bots with a short "403 Forbidden". Keep the two lists the same. Do not add `face
 previews), `meta-externalads` (ad checks), Googlebot, Bingbot or OAI-SearchBot (ChatGPT search). A bot that hides its
 name is not caught by this; that needs a limit on requests per visitor at the hosting company or a service in front.
 
+## Google reviews
+
+"Read Google reviews" on the homepage and the Stories page opens the WOTTT listing that holds the reviews, by its Google
+place ID (`query_place_id=ChIJjbicghOph0oREWbFmgOTUEU`). If the listings are merged or replaced, change the ID in
+`index.html` and `stories/index.html`. The DHA office listing is `ChIJkd4zfRMFGTkRlrv_jQ5hrUQ`.
+
 ## Logo and brand colours (December 2026)
 
 | Colour | Code | Used for |
