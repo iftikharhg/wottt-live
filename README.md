@@ -74,6 +74,13 @@ service menu. The opening is a small script in `index.html` (`data-wottt-iris`) 
 - The files in `airside/` are built. To change the 3D scenes, edit the original 3D project and build it again; the
   colours, heading font and logo in these built files were adjusted afterwards to match the brand.
 
+## AI bots
+
+`robots.txt` asks bots that collect pages for AI training or AI indexing to stay away, and `.htaccess` answers the same
+bots with a short "403 Forbidden". Keep the two lists the same. Do not add `facebookexternalhit` or `WhatsApp` (link
+previews), `meta-externalads` (ad checks), Googlebot, Bingbot or OAI-SearchBot (ChatGPT search). A bot that hides its
+name is not caught by this; that needs a limit on requests per visitor at the hosting company or a service in front.
+
 ## Logo and brand colours (December 2026)
 
 | Colour | Code | Used for |

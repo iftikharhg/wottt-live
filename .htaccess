@@ -13,6 +13,16 @@ AddDefaultCharset UTF-8
   AddType image/svg+xml .svg
 </IfModule>
 
+# ── AI bots listed in robots.txt that come anyway get a short "403 Forbidden" instead of the page ──
+# robots.txt itself stays readable so that they can see the rule. Not listed on purpose: Googlebot, Bingbot,
+# facebookexternalhit and WhatsApp (link previews), meta-externalads (ad checks), OAI-SearchBot (ChatGPT search).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} !^/robots\.txt$
+  RewriteCond %{HTTP_USER_AGENT} (meta-externalagent|meta-webindexer|HatchFeed|GPTBot|ClaudeBot|CCBot|Bytespider) [NC]
+  RewriteRule ^ - [F,L]
+</IfModule>
+
 # ── Addresses from the previous website → their new pages (permanent) ──
 <IfModule mod_rewrite.c>
   RewriteEngine On

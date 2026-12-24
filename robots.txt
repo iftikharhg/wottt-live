@@ -1,3 +1,15 @@
 User-agent: *
 Allow: /
+
+# Bots that collect pages for AI training or AI indexing. Google, Bing, link previews
+# (Facebook, WhatsApp), Meta ad checks and ChatGPT search are not listed, so they stay allowed.
+User-agent: meta-externalagent
+User-agent: meta-webindexer
+User-agent: HatchFeed
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Bytespider
+Disallow: /
+
 Sitemap: https://wottt.com.pk/sitemap.xml
