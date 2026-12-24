@@ -36,7 +36,7 @@ file list. The leftovers of the previous site were cleaned up this way on 20 Dec
 | --- | --- |
 | `index.html`, `about/`, `academy/`, `contact/`, `flights-holidays/`, `privacy/`, `stories/`, `study-abroad/`, `terms/`, `umrah/`, `updates/` | The 54 pages. Each page is a folder with its own `index.html` (e.g. `study-abroad/italy/`). |
 | `404.html` | The "page not found" page, in the redesign's design. Built from the Terms page by `redesign-2026-12/404/build-404.py` in the source repository; rebuild it after changing the header, footer or branch details. |
-| `airside/` | The 3D homepage tour (built from `maintenance/airside/` in the source repository). The still version is at `/?motion=off`. |
+| `airside/` | The 3D homepage tour (built files, see "3D intro" below; `maintenance/airside/` in the source repository is the version before the compass opening). The still version is at `/?motion=off`. |
 | `assets/` | Photos, flags, videos and their posters, fonts, logos, the optional music (`assets/audio/`, plays only after a click) and the scripts for the study-destination finder (`assets/js/explorer.js`) and videos (`assets/js/video.js`). |
 | `crm.js`, `crm-chat.js`, `enquiries.js`, `enquiry-rules.js` | Enquiry forms and live chat (see below). |
 | `packages.js`, `package-view.*` | Umrah and holiday package listings, read from the separate package service. |
@@ -60,6 +60,17 @@ file list. The leftovers of the previous site were cleaned up this way on 20 Dec
 
 The full field-by-field description is in `docs/crm-integration.md` in the source repository.
 
+## 3D intro
+
+The homepage opens with a compass that turns into the aircraft window (about 4 seconds), then the flight and the 3D
+service menu. The opening is a small script in `index.html` (`data-wottt-iris`) plus the built files in `airside/`.
+
+- It plays once per browser tab. **Skip Intro**, Escape and Enter end it. Visitors who ask for reduced motion, use Back or
+  open a link to a section (`#...`) do not get the opening.
+- `/?intro=wolf` always plays it, for checking. `/?motion=off` turns all 3D off.
+- The files in `airside/` are built. To change the 3D scenes, edit the original 3D project and build it again; the
+  colours, heading font and logo in these built files were adjusted afterwards to match the brand.
+
 ## Logo and brand colours (December 2026)
 
 | Colour | Code | Used for |
@@ -71,15 +82,17 @@ The full field-by-field description is in `docs/crm-integration.md` in the sourc
 | White | `#FFFFFF` | Background |
 
 - The main colours are named at the top of `edition.css`; some shades are written directly in the other `.css` files.
-- The logo is `assets/wottt-logo.webp` (square, white background). The wolf badge is used for `favicon.ico` and the
-  icons in `assets/img/brand/`. `assets/wottt-official.webp` holds the same new logo for any older outside link.
-- After changing a `.css` file or an icon, change `brand20261223` in the pages to a new word, so that browsers
+- On navy areas (header, footer, 3D intro) the logo is the white version: `assets/wottt-halo.svg`, and
+  `assets/wottt-halo-compact.svg` without the small tagline. `assets/wottt-logo.webp` is the same logo in navy on
+  white, for search engines and light backgrounds. The wolf badge is `favicon.ico` and the icons in `assets/img/brand/`.
+- After changing a `.css` file or an icon, change `brand20261224` in the pages to a new word, so that browsers
   fetch the new version instead of a saved copy.
 
 ## Rolling back
 
 Commit `9927362` is the last version of the previous site; `861f713` is the first redesign release.
 Commit `357b2f4` is the last version before the new logo and brand colours (`01a8d01`).
+Commit `2a25835` is the last version before the compass opening of the 3D intro.
 To undo a bad change, make a new commit that reverses it (`git revert <commit>`), push, and deploy as above.
 Never rewrite history. Because deploys don't delete, files added by the reverted change stay on the server
 until removed by hand.

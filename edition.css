@@ -154,10 +154,14 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.edition .plate--photo:hover img{transform:none}}
 @media print{.wn-header,.wn-footer,#flight-deck,.wn-enquiry{display:none!important}.edition>.page-hero:before{background:none}}
 
-/* Frame the supplied square logo without resampling it or changing its colours. */
+/* White logo for navy areas, with a soft glow. The header and 3D intro use a cropped copy without the small tagline. */
 .wn-brand img,.edition .wn-tile img.wn-insignia,#flight-deck .mark img{
-  display:block;height:auto;aspect-ratio:2.46;object-fit:cover;object-position:50% 50%;border-radius:9px;background:white
+  display:block;height:auto;object-fit:contain;aspect-ratio:1080/432;
+  filter:drop-shadow(0 0 3px #f7fbff40) drop-shadow(0 0 9px #cce7ff3b)
 }
+.wn-header .wn-brand img,#flight-deck .mark img{aspect-ratio:1080/372}
+.wn-header .wn-brand,#flight-deck .mark{display:flex;align-items:center;min-height:44px}
+.wn-brand:focus-visible,#flight-deck .mark:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:3px}
 .wn-header .wn-brand{width:clamp(147px,12vw,162px)}
 .wn-address .wn-brand{width:min(100%,175px);margin-bottom:7px}
 .wn-social{display:flex;align-items:center;gap:12px}
@@ -239,3 +243,14 @@ wottt-music .music-switch[data-playback="retry"]{border-color:#ffbfb3}
 .ct-route a small{font:inherit;font-size:.875rem;display:block}
 .ct-route .ct-desk__name{min-height:2.3em}
 @media(max-width:680px){.ct-route .ct-desk__name{min-height:0}.ct-route a{padding-block:5px}.wn-review form>.wn-controls{gap:10px}}
+
+/* Music button in the header, in the brand colours. */
+.wn-header wottt-music .music-switch{color:#fff;border-color:#83ceff77;background:#02375f}
+.wn-header wottt-music .music-switch:is(:hover,:focus-visible){border-color:#82dbff;color:#fff}
+.wn-header wottt-music .music-switch[data-playback="on"]{color:#012647;background:#a2e3ff}
+
+/* Devices set to dark mode: main buttons use the deeper sky blue with a sky edge. */
+@media (prefers-color-scheme:dark){
+  .edition :is(.btn--red,.btn--navy,.btn--blue):not(:hover),.edition .wt-body .wt-cta:not(.wt-off):not(:hover),
+  .wn-home :is(#quick,#layer) .btn.primary:not(:hover),.wn-review .wn-submit:not(:hover){background:var(--accent-on-dark)}
+}
